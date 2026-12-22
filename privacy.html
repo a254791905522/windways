@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#041e36">
+    <meta name="color-scheme" content="dark">
+    <title>Privacy — FuseTide – Island Rush</title>
+    <meta name="description" content="Privacy page for FuseTide – Island Rush version 1.0. Classic and Echo Tide keep progress on the device. The App Store label says the game does not collect data. No account is required to play.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23041e36'/%3E%3Cpath d='M8 22 L16 8 L24 22 Z' fill='%23ffd24a'/%3E%3Cpath d='M16 10 L26 14 L16 16 Z' fill='%23ef3d3a'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --deep: #041526;
+            --panel: rgba(8, 40, 68, 0.88);
+            --line: rgba(150, 230, 255, 0.28);
+            --foam: #e7f7ff;
+            --mist: #b7d7e8;
+            --cyan: #3ad4f2;
+            --sand: #f3d7a2;
+            --gold: #ffd24a;
+            --flag: #ef3d3a;
+            --ink: #102033;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
+            color: var(--foam);
+            background-color: var(--deep);
+            background-image:
+                radial-gradient(820px 380px at 100% 0%, rgba(255, 196, 70, 0.18), transparent 60%),
+                radial-gradient(640px 480px at 0% 10%, rgba(40, 196, 230, 0.16), transparent 55%),
+                linear-gradient(180deg, #062844 0%, #041526 48%, #06283c 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        ::selection { background: #ffd24a; color: var(--ink); }
+
+        svg { display: block; }
+
+        a { color: var(--cyan); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--gold);
+            color: var(--ink);
+            padding: 8px 12px;
+            border-radius: 10px;
+            z-index: 30;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(4, 22, 40, 0.9);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--foam);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            min-width: 0;
+        }
+
+        .brand svg { width: 36px; height: 36px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 750;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a { color: var(--foam); text-decoration: none; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a[aria-current="page"] { color: var(--gold); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink);
+            background: linear-gradient(180deg, #ffe38a, #f0b429);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 8px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .btn:hover { filter: brightness(1.05); }
+        .btn:active { transform: translateY(1px); }
+        .nav .btn { padding: 8px 12px; font-size: 0.78rem; }
+
+        .btn-cyan {
+            color: #042033;
+            background: linear-gradient(180deg, #7aebff, #1aaed0);
+        }
+
+        .sheet {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 36px 22px 64px;
+        }
+
+        .mast h1 {
+            font-size: clamp(2.1rem, 5vw, 3.4rem);
+            letter-spacing: -0.03em;
+            max-width: 16ch;
+            margin: 8px 0 14px;
+        }
+
+        .kicker {
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .deck { color: var(--mist); font-size: 1.06rem; max-width: 42rem; }
+
+        .when {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            color: var(--sand);
+            font-weight: 750;
+            font-size: 0.85rem;
+        }
+
+        .buoys {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            list-style: none;
+            margin: 22px 0 8px;
+        }
+
+        .buoys li {
+            background: rgba(8, 40, 68, 0.75);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 12px 12px 10px;
+        }
+
+        .buoys strong { display: block; font-size: 0.98rem; }
+        .buoys span { display: block; color: var(--mist); font-size: 0.8rem; margin-top: 2px; }
+
+        .log { list-style: none; margin-top: 18px; display: grid; gap: 12px; }
+
+        .log article {
+            display: grid;
+            grid-template-columns: 72px minmax(0, 1fr);
+            gap: 8px 16px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 18px 18px 16px 16px;
+            border-left: 4px solid var(--cyan);
+        }
+
+        .log article:nth-child(3n) { border-left-color: var(--gold); }
+        .log article:nth-child(3n + 2) { border-left-color: var(--flag); }
+
+        .idx {
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            font-size: 0.95rem;
+            padding-top: 4px;
+        }
+
+        h2 { font-size: 1.35rem; margin-bottom: 8px; }
+
+        .log p { color: var(--mist); margin-bottom: 10px; }
+        .log p:last-child { margin-bottom: 0; }
+        .log a { font-weight: 800; }
+
+        .end {
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .back {
+            color: var(--foam);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid var(--cyan);
+        }
+
+        footer {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 4px 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--mist);
+            font-weight: 700;
+        }
+
+        footer a { color: var(--foam); text-decoration: none; }
+        footer a:hover { color: var(--gold); }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 720px) {
+            .buoys { grid-template-columns: 1fr 1fr; }
+            .log article { grid-template-columns: minmax(0, 1fr); }
+            .nav, .sheet, footer { padding-left: 16px; padding-right: 16px; }
+            .brand { font-size: 0.82rem; letter-spacing: 0.04em; }
+            .mast h1, .deck, .log p { overflow-wrap: anywhere; }
+            .end .btn { text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn:active { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="30" fill="#0b4f78"/>
+                    <path d="M10 40c8-10 14-6 22-14 8 6 14 2 22 8v14H10z" fill="#1ec6ea"/>
+                    <path d="M24 36c6-8 8-8 16 0 2 8-2 14-8 14s-10-6-8-14z" fill="#f0cf8a"/>
+                    <path d="M34 22h3v16h-3z" fill="#f5c534"/>
+                    <path d="M37 22h14l-3 5 3 5H37z" fill="#ef3d3a"/>
+                </svg>
+                FuseTide
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Overview</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="btn" href="https://apps.apple.com/us/app/fusetide-island-rush/id6847193355?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="sheet" id="content">
+        <header class="mast">
+            <p class="kicker">Privacy · version 1.0</p>
+            <h1>The trail stays on the island you are holding.</h1>
+            <p class="deck">This page is about FuseTide – Island Rush and about the two pages on this site. The game is a landscape run across 13 islands: you throw, you dodge debris, and you can rewind along footprints you just made. Echo Tide replays the throws from your last attempt. The App Store privacy label says the developer does not collect data from the app.</p>
+            <p class="when">17 December 2026</p>
+        </header>
+
+        <ul class="buoys" aria-label="What version 1.0 states">
+            <li><strong>On device</strong><span>Two mode saves</span></li>
+            <li><strong>No account</strong><span>Play stays offline</span></li>
+            <li><strong>Not collected</strong><span>Store privacy label</span></li>
+            <li><strong>No Game Center</strong><span>Not enabled</span></li>
+        </ul>
+
+        <div class="log">
+            <article id="saves">
+                <p class="idx">01</p>
+                <div>
+                    <h2>Two lists, one phone</h2>
+                    <p>Classic and Echo Tide keep separate progress on the device. A fresh island list starts at island 1 of 13, and the other islands on that list are still closed. Clearing a flag in one mode is not described as updating the other.</p>
+                    <p>That progress is the game remembering which islands this install has reached. The listing does not describe a copy of those lists leaving the device for the publisher.</p>
+                </div>
+            </article>
+
+            <article id="echo">
+                <p class="idx">02</p>
+                <div>
+                    <h2>What the echo needs to remember</h2>
+                    <p>In Echo Tide, the last attempt repeats its throws at the original times and positions. The screen can count down to the next echo, and the island list describes the mode as a retry alongside your previous throws. For that replay to land in the same places, the game keeps the last attempt on the device.</p>
+                    <p>That memory is how the echo knows when to throw. It is not described as a recording sent to a server, a profile of how you play, or a clip anyone else can open. Debris from the echo can still hit you. That is a rule of the mode.</p>
+                </div>
+            </article>
+
+            <article id="run">
+                <p class="idx">03</p>
+                <div>
+                    <h2>Move, throw, rewind</h2>
+                    <p>A run is local input. The left thumb walks and charges a trail. The right thumb aims a short or long throw to break a barrier. Rewind surfs back along the footprints, and cleared ground stays open. Those steps exist so the island can respond while you play.</p>
+                    <p>Version 1.0 does not present a sign-in, a display name, or a friends list. A footprint trail is the path Rewind follows. It is not described as a location history stored by the publisher.</p>
+                </div>
+            </article>
+
+            <article id="offline">
+                <p class="idx">04</p>
+                <div>
+                    <h2>No wake off the device</h2>
+                    <p>The store description says no account and no internet connection are needed to play. This version is not described as matching you with other players, opening a shop, or signing you into a publisher service.</p>
+                    <p>Game Center is not enabled, so a cleared island is not posted to an Apple leaderboard from this app. The description does not name an ad network or an analytics company. This page does not invent one to fill a blank. If a later build adds a network feature, advertising, or an account, this page has to be replaced. If the privacy label on the build you installed and this page ever disagree, the label shipped with that build is the one that belongs to it.</p>
+                </div>
+            </article>
+
+            <article id="label">
+                <p class="idx">05</p>
+                <div>
+                    <h2>The line on the store</h2>
+                    <p>On the App Store, the developer states that FuseTide – Island Rush does not collect data from the app. Apple shows that statement as the developer’s and does not say Apple has verified it. “Data Not Collected” is about information leaving the app for the developer. An island marked complete on the device, or a last attempt kept so Echo Tide can replay it, can exist without being sent.</p>
+                </div>
+            </article>
+
+            <article id="age">
+                <p class="idx">06</p>
+                <div>
+                    <h2>Rated 13+</h2>
+                    <p>Apple rates the listing 13+. The rating notes frequent cartoon or fantasy violence and guns or other weapons. The game does not ask for a birthday, a guardian’s email, or a player name, and it is not described as building a profile from how you throw or when you rewind.</p>
+                    <p>A parent who wants the game gone deletes the app. Screen Time and Family Sharing, if you use them, are Apple’s controls.</p>
+                </div>
+            </article>
+
+            <article id="keep">
+                <p class="idx">07</p>
+                <div>
+                    <h2>How long a trail lasts</h2>
+                    <p>A retention schedule belongs to data a publisher stores. Version 1.0 is indicated as collecting none, so this page does not describe a file of throws, echo timings, or device identifiers waiting on a publisher server.</p>
+                    <p>Progress the app keeps, including a Classic list, an Echo Tide list, and the last attempt Echo Tide replays, lasts with that install. Delete the app and the system removes the install in the ordinary way. An Apple backup is a separate copy, kept on Apple’s terms, and this page cannot erase it.</p>
+                </div>
+            </article>
+
+            <article id="apple">
+                <p class="idx">08</p>
+                <div>
+                    <h2>The store and the backup</h2>
+                    <p>Downloads, updates, and refunds go to Apple. The listing used here is free. It needs iOS 15 or later on iPhone and iPod touch, and iPadOS 15 or later on iPad. The publisher is not described as running a login inside the game.</p>
+                    <p>If the device is backed up with Apple, the backup can include the app’s local data. The publisher is not described as reading that backup. Apple’s privacy policy covers it. Apple may process a download or a backup on Apple’s systems, including outside your country.</p>
+                </div>
+            </article>
+
+            <article id="site">
+                <p class="idx">09</p>
+                <div>
+                    <h2>These two pages</h2>
+                    <p>The introduction and this policy are static files. There is no form, no comment box, and no field that submits a score, an island layout, or an email. Opening a page is not the same thing as playing an island, and the game is not described as posting a run here.</p>
+                    <p>The host that delivers the files may record the ordinary fact that a browser requested one. That log is not a FuseTide account. The store text is in English. This page is in English. The copyright line on the listing is © LOOWZ STUDIO. These pages use the product name, that copyright line, and the store link. They do not add a street address, a personal email, or another website.</p>
+                </div>
+            </article>
+
+            <article id="ask">
+                <p class="idx">10</p>
+                <div>
+                    <h2>If a privacy law lets you ask</h2>
+                    <p>Access, correction, and deletion matter for personal data a publisher actually holds. The label for this version says the developer does not collect data from the app, so there is no publisher file of your islands or echoes to search, export, or amend from here.</p>
+                    <p>Where a law such as the GDPR applies, it applies to personal data a controller has. This page does not state a legal basis for advertising or analytics, because version 1.0 is not described as doing either. A request about FuseTide cannot delete an Apple device backup. Ask Apple about that copy.</p>
+                </div>
+            </article>
+
+            <article id="changes">
+                <p class="idx">11</p>
+                <div>
+                    <h2>When this page is replaced</h2>
+                    <p>The date above belongs to this text, written for version 1.0. If a later build starts collecting data, showing ads, opening accounts, or turning Game Center on, this page will be replaced and the date will move with it. The privacy label on the App Store for the build on your device is the statement attached to that version.</p>
+                </div>
+            </article>
+
+            <article id="contact">
+                <p class="idx">12</p>
+                <div>
+                    <h2>Ask from the product page</h2>
+                    <p>Questions about this page can go through the support route on the App Store listing for <a href="https://apps.apple.com/us/app/fusetide-island-rush/id6847193355?uo=4">FuseTide – Island Rush</a>. Leave out your Apple ID password. The game is not described as having an account password to reset.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="end">
+            <a class="back" href="index.html">Back to the islands</a>
+            <a class="btn btn-cyan" href="https://apps.apple.com/us/app/fusetide-island-rush/id6847193355?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </div>
+    </main>
+
+    <footer>
+        <span>FuseTide – Island Rush</span>
+        <span>© LOOWZ STUDIO</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>

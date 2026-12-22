@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#041e36">
+    <meta name="color-scheme" content="dark">
+    <meta name="apple-itunes-app" content="app-id=6847193355">
+    <title>FuseTide – Island Rush — Rewind your island escape</title>
+    <meta name="description" content="FuseTide – Island Rush is an action game on 13 tropical islands. Throw to break a barrier, dodge the debris, and rewind along your own footprints. Classic and Echo Tide save progress on your device. Free on iPhone and iPad.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23041e36'/%3E%3Cpath d='M8 22 L16 8 L24 22 Z' fill='%23ffd24a'/%3E%3Cpath d='M16 10 L26 14 L16 16 Z' fill='%23ef3d3a'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --deep: #041526;
+            --lagoon: #083454;
+            --panel: rgba(8, 40, 68, 0.88);
+            --line: rgba(150, 230, 255, 0.28);
+            --foam: #e7f7ff;
+            --mist: #b7d7e8;
+            --cyan: #3ad4f2;
+            --cyan-deep: #1493c4;
+            --sand: #f3d7a2;
+            --gold: #ffd24a;
+            --gold-deep: #e0a31a;
+            --flag: #ef3d3a;
+            --palm: #2faf5a;
+            --ink: #102033;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
+            color: var(--foam);
+            background-color: var(--deep);
+            background-image:
+                radial-gradient(900px 420px at 90% -8%, rgba(255, 196, 70, 0.22), transparent 58%),
+                radial-gradient(720px 520px at -12% 8%, rgba(40, 196, 230, 0.2), transparent 56%),
+                linear-gradient(180deg, #062844 0%, #041526 42%, #06283c 100%);
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        ::selection { background: #ffd24a; color: var(--ink); }
+
+        img, svg { display: block; max-width: 100%; }
+
+        a { color: var(--cyan); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--gold);
+            color: var(--ink);
+            padding: 8px 12px;
+            border-radius: 10px;
+            z-index: 30;
+            font-weight: 800;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(4, 22, 40, 0.9);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--foam);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            min-width: 0;
+        }
+
+        .brand svg { width: 36px; height: 36px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 750;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a { color: var(--foam); text-decoration: none; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink);
+            background: linear-gradient(180deg, #ffe38a, #f0b429);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 8px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .btn:hover { filter: brightness(1.05); }
+        .btn:active { transform: translateY(1px); }
+
+        .btn-cyan {
+            color: #042033;
+            background: linear-gradient(180deg, #7aebff, #1aaed0);
+        }
+
+        .nav .btn { padding: 8px 12px; font-size: 0.78rem; }
+
+        .hero { padding: 42px 22px 10px; }
+
+        .hero-grid {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: 36px;
+            align-items: center;
+        }
+
+        .hero-grid > *,
+        .steps > *,
+        .modes > *,
+        .split > * { min-width: 0; }
+
+        .kicker {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3 { line-height: 1.05; }
+
+        .mark {
+            font-size: clamp(3.2rem, 7vw, 5.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--foam);
+        }
+
+        .mark span {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.42em;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .lede {
+            max-width: 38rem;
+            margin: 16px 0 20px;
+            font-size: 1.12rem;
+            color: var(--mist);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .text-link {
+            color: var(--foam);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid var(--cyan);
+            padding-bottom: 1px;
+        }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+
+        .pills li {
+            background: rgba(8, 40, 68, 0.7);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.78rem;
+            font-weight: 750;
+            color: var(--sand);
+        }
+
+        .field {
+            background: #0b6e9e;
+            border-radius: 28px;
+            border: 1px solid rgba(190, 245, 255, 0.35);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .field svg { width: 100%; height: auto; }
+
+        .caption {
+            max-width: 1100px;
+            margin: 14px auto 0;
+            padding: 0 22px;
+            color: var(--mist);
+            font-size: 0.95rem;
+        }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 28px 22px 72px; }
+
+        section { margin-top: 22px; }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            padding: 26px 24px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .section-head { max-width: 40rem; margin-bottom: 18px; }
+
+        h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin-bottom: 8px; }
+
+        .section-head p, .panel > p { color: var(--mist); }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .step {
+            background: rgba(4, 22, 40, 0.45);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 14px;
+        }
+
+        .step b { display: block; margin: 8px 0 4px; font-size: 1.12rem; }
+
+        .step p { color: var(--mist); font-size: 0.95rem; }
+
+        .num {
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .rewind {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            gap: 22px;
+            align-items: center;
+            background:
+                linear-gradient(120deg, rgba(8, 52, 84, 0.95), rgba(6, 28, 48, 0.92)),
+                radial-gradient(400px 180px at 80% 20%, rgba(255, 210, 74, 0.16), transparent 70%);
+        }
+
+        .trail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 88px;
+            padding: 8px 4px;
+        }
+
+        .trail i {
+            width: 16px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(120, 240, 255, 0.25);
+            box-shadow: 0 0 0 4px rgba(58, 212, 242, 0.18);
+            transform: rotate(-18deg);
+        }
+
+        .trail i:nth-child(odd) { background: #7ef0c2; box-shadow: 0 0 12px rgba(80, 240, 170, 0.45); }
+        .trail i:last-child { background: var(--flag); box-shadow: 0 0 0 4px rgba(239, 61, 58, 0.25); transform: none; width: 18px; height: 14px; border-radius: 2px 10px 2px 2px; }
+
+        .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        .mode h3 { font-size: 1.45rem; margin: 8px 0; }
+        .mode p { color: var(--mist); }
+        .mode.classic { background: linear-gradient(180deg, rgba(12, 78, 110, 0.95), rgba(6, 32, 54, 0.95)); }
+        .mode.echo { background: linear-gradient(180deg, rgba(18, 58, 96, 0.95), rgba(28, 24, 64, 0.92)); }
+
+        .tag {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: rgba(255, 210, 74, 0.15);
+            color: var(--gold);
+            border: 1px solid rgba(255, 210, 74, 0.4);
+        }
+
+        .tag.cyan { color: var(--cyan); background: rgba(58, 212, 242, 0.1); border-color: rgba(58, 212, 242, 0.4); }
+
+        .split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 18px; align-items: center; }
+
+        .menu-card {
+            background: linear-gradient(180deg, rgba(7, 28, 52, 0.96), rgba(5, 20, 38, 0.96));
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 22px 18px 18px;
+            text-align: center;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+        }
+
+        .menu-card .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .menu-card .logo small {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.72rem;
+            letter-spacing: 0.28em;
+            color: var(--cyan);
+        }
+
+        .play-face {
+            display: block;
+            margin: 16px auto 10px;
+            width: min(220px, 80%);
+            background: linear-gradient(180deg, #ffe38a, #f0b429);
+            color: var(--ink);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .menu-card .sub { color: var(--mist); font-size: 0.92rem; margin-bottom: 12px; }
+
+        .menu-row { display: flex; gap: 8px; justify-content: center; }
+        .menu-row span {
+            flex: 1;
+            background: linear-gradient(180deg, #67e7fb, #1aaed0);
+            color: #042033;
+            border-radius: 12px;
+            padding: 8px 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .grid13 {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            list-style: none;
+            margin-top: 14px;
+        }
+
+        .grid13 li {
+            aspect-ratio: 1.35;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #0c2744;
+            color: #d5e8f4;
+            font-weight: 800;
+            border: 1px solid rgba(120, 180, 210, 0.18);
+        }
+
+        .grid13 li.open {
+            background: var(--gold);
+            color: var(--ink);
+            border-color: transparent;
+        }
+
+        .quote {
+            margin-top: 12px;
+            color: var(--sand);
+            font-weight: 700;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr 0.85fr;
+            gap: 12px;
+        }
+
+        .controls article h3 { margin: 8px 0; font-size: 1.25rem; }
+        .controls article p { color: var(--mist); }
+        .stick {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            border: 3px solid var(--cyan);
+            display: grid;
+            place-items: center;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--foam);
+            background: rgba(4, 24, 44, 0.45);
+        }
+
+        .stick.far { border-color: var(--gold); color: var(--gold); }
+
+        .facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 28px;
+        }
+
+        .facts div {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 11px 0;
+            border-bottom: 1px solid rgba(150, 230, 255, 0.16);
+        }
+
+        .facts dt {
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            font-weight: 800;
+        }
+
+        .facts dd { font-weight: 750; text-align: right; }
+
+        .fine { margin-top: 16px; color: var(--mist); max-width: 46rem; }
+        .fine a { font-weight: 800; }
+
+        .close {
+            margin-top: 22px;
+            border-radius: 28px;
+            padding: 28px 26px;
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: center;
+            background:
+                linear-gradient(100deg, rgba(8, 70, 110, 0.95), rgba(6, 32, 58, 0.92)),
+                radial-gradient(420px 180px at 0% 100%, rgba(58, 212, 242, 0.25), transparent 70%);
+            border: 1px solid var(--line);
+        }
+
+        .close p { color: var(--mist); max-width: 36rem; margin-top: 8px; }
+
+        footer {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4px 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--mist);
+            font-weight: 700;
+        }
+
+        footer a { color: var(--foam); text-decoration: none; }
+        footer a:hover { color: var(--gold); }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid, .rewind, .modes, .split, .controls { grid-template-columns: minmax(0, 1fr); }
+            .steps { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            .nav-links .quiet { display: none; }
+            .steps, .facts { grid-template-columns: minmax(0, 1fr); }
+            .close { flex-direction: column; align-items: flex-start; }
+            .hero, .nav, main, footer, .caption { padding-left: 16px; padding-right: 16px; }
+            .brand { font-size: 0.82rem; letter-spacing: 0.04em; }
+            .mark { font-size: 3rem; }
+            .panel, .close { padding: 20px 16px; }
+            .btn { text-align: center; }
+            .lede, .caption, .fine, .step p { overflow-wrap: anywhere; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .btn:active { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="30" fill="#0b4f78"/>
+                    <path d="M10 40c8-10 14-6 22-14 8 6 14 2 22 8v14H10z" fill="#1ec6ea"/>
+                    <path d="M24 36c6-8 8-8 16 0 2 8-2 14-8 14s-10-6-8-14z" fill="#f0cf8a"/>
+                    <path d="M34 22h3v16h-3z" fill="#f5c534"/>
+                    <path d="M37 22h14l-3 5 3 5H37z" fill="#ef3d3a"/>
+                </svg>
+                FuseTide
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="#run">How to play</a>
+                <a class="quiet" href="#modes">Modes</a>
+                <a href="privacy.html">Privacy</a>
+                <a class="btn" href="https://apps.apple.com/us/app/fusetide-island-rush/id6847193355?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <p class="kicker">Rewind your island escape</p>
+                <h1 class="mark">FuseTide<span>Island Rush</span></h1>
+                <p class="lede">Find the red flag on 13 tropical islands. Aim a short or long throw to break a barrier, then dodge the falling debris. If the path turns on you, rewind along your own footprints. Anything you already cleared stays open.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="https://apps.apple.com/us/app/fusetide-island-rush/id6847193355?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                    <a class="text-link" href="#run">See the run</a>
+                </div>
+                <ul class="pills">
+                    <li>Free</li>
+                    <li>Action</li>
+                    <li>Ages 13+</li>
+                    <li>English</li>
+                    <li>iPhone &amp; iPad</li>
+                    <li>No account</li>
+                </ul>
+            </div>
+            <figure class="field">
+                <svg viewBox="0 0 640 420" role="img" aria-label="Top-down tropical island. A dotted trail crosses the sand toward a red flag. Move and Far controls sit at the lower corners, and a Rewind button sits on the right.">
+                    <defs>
+                        <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#49dff6"/>
+                            <stop offset="1" stop-color="#0c7eb8"/>
+                        </linearGradient>
+                        <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#ffe6b8"/>
+                            <stop offset="1" stop-color="#e7c48a"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="640" height="420" fill="url(#sea)"/>
+                    <path d="M0 300c40-20 70-10 110-28 30 24 20 70-10 108H0z" fill="#128fbe" opacity="0.45"/>
+                    <path d="M150 18c70 30 40 70 90 88 60-30 80 10 140-8 50 24 70 8 120 20 40 50 70 40 110 90 10 80-20 150-70 190-80 30-160 10-230-20-70 10-140-20-170-70-20-50-10-90 10-140 10-40 20-90 0-150z" fill="url(#sand)"/>
+                    <g fill="#23964a">
+                        <circle cx="250" cy="78" r="26"/>
+                        <circle cx="286" cy="96" r="22"/>
+                        <circle cx="470" cy="70" r="30"/>
+                        <circle cx="520" cy="108" r="26"/>
+                        <circle cx="560" cy="168" r="28"/>
+                        <circle cx="500" cy="300" r="34"/>
+                        <circle cx="430" cy="340" r="24"/>
+                        <circle cx="250" cy="330" r="26"/>
+                    </g>
+                    <g fill="#35c266">
+                        <circle cx="236" cy="64" r="14"/>
+                        <circle cx="492" cy="52" r="16"/>
+                        <circle cx="548" cy="150" r="14"/>
+                        <circle cx="478" cy="286" r="16"/>
+                    </g>
+                    <g fill="#1c2430">
+                        <polygon points="390,150 430,168 418,210 372,198"/>
+                        <polygon points="430,176 468,160 490,198 448,214"/>
+                        <polygon points="448,210 486,228 460,262 424,240"/>
+                    </g>
+                    <g fill="#121820" opacity="0.9">
+                        <polygon points="520,40 548,28 562,52 534,66"/>
+                        <polygon points="560,48 590,36 600,62 568,70"/>
+                    </g>
+                    <g fill="#7ef6ff">
+                        <circle cx="230" cy="250" r="5"/>
+                        <circle cx="258" cy="236" r="5"/>
+                        <circle cx="286" cy="224" r="5"/>
+                        <circle cx="314" cy="210" r="5"/>
+                        <circle cx="340" cy="198" r="5"/>
+                    </g>
+                    <g>
+                        <circle cx="348" cy="188" r="14" fill="#3a7adf"/>
+                        <path d="M336 184h24" stroke="#ef3d3a" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="348" cy="180" r="7" fill="#6b4632"/>
+                    </g>
+                    <g>
+                        <rect x="500" y="78" width="5" height="54" rx="2" fill="#f5c534"/>
+                        <path d="M505 80h36l-8 10 8 10h-36z" fill="#ef3d3a"/>
+                        <circle cx="502" cy="74" r="6" fill="#ffe38a"/>
+                    </g>
+                    <g fill="#ef3d3a">
+                        <rect x="28" y="22" width="22" height="10" rx="5"/>
+                        <rect x="54" y="22" width="22" height="10" rx="5"/>
+                        <rect x="80" y="22" width="22" height="10" rx="5"/>
+                        <rect x="106" y="22" width="22" height="10" rx="5"/>
+                        <rect x="132" y="22" width="22" height="10" rx="5"/>
+                        <rect x="158" y="22" width="22" height="10" rx="5"/>
+                    </g>
+                    <g>
+                        <rect x="470" y="250" width="92" height="28" rx="14" fill="#0d3e62" stroke="#3ad4f2" stroke-width="2"/>
+                        <text x="516" y="269" text-anchor="middle" fill="#e7f7ff" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="12" font-weight="700">REWIND</text>
+                    </g>
+                    <g>
+                        <circle cx="78" cy="348" r="36" fill="rgba(6,30,52,0.35)" stroke="#7aebff" stroke-width="3"/>
+                        <text x="78" y="352" text-anchor="middle" fill="#e7f7ff" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="12" font-weight="700">MOVE</text>
+                        <circle cx="560" cy="348" r="36" fill="rgba(6,30,52,0.35)" stroke="#ffd24a" stroke-width="3"/>
+                        <text x="560" y="352" text-anchor="middle" fill="#ffd24a" font-family="Avenir Next, Trebuchet MS, sans-serif" font-size="12" font-weight="700">FAR</text>
+                    </g>
+                </svg>
+            </figure>
+        </div>
+    </section>
+    <p class="caption">Landscape on iPhone or iPad. The left thumb moves. The right thumb aims a short or long throw. Rewind follows the trail you walked.</p>
+
+    <main id="content">
+        <section id="run" class="panel">
+            <div class="section-head">
+                <h2>Break the line, then get clear.</h2>
+                <p>The path you take matters as much as the path you clear. A throw opens rock. The debris that follows is still in the way. Walking charges the trail you may need on the way back.</p>
+            </div>
+            <div class="steps">
+                <article class="step">
+                    <span class="num">1</span>
+                    <b>Move</b>
+                    <p>Walk the sand with the left thumb. Each step charges the trail Rewind can surf.</p>
+                </article>
+                <article class="step">
+                    <span class="num">2</span>
+                    <b>Throw</b>
+                    <p>Aim with the right thumb. A short or long throw breaks the barrier in front of you.</p>
+                </article>
+                <article class="step">
+                    <span class="num">3</span>
+                    <b>Dodge</b>
+                    <p>Rock comes down after the break. Step out from under the falling debris.</p>
+                </article>
+                <article class="step">
+                    <span class="num">4</span>
+                    <b>Flag</b>
+                    <p>The red flag is the end of the island. Reach it, and that run is done.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel rewind" id="rewind">
+            <div>
+                <p class="kicker">Rewind</p>
+                <h2>Surf back along your own steps.</h2>
+                <p>Tap Rewind and ride the footprints you left, around a corner and away from danger. Cleared ground stays open, so the way back is not the same puzzle as the way in.</p>
+            </div>
+            <div class="trail" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+        </section>
+
+        <section id="modes">
+            <div class="section-head">
+                <h2>Classic, then the run beside you.</h2>
+                <p>Both modes keep their own progress on the device. Nothing in the listing asks for an account, and a connection is not required to play.</p>
+            </div>
+            <div class="modes">
+                <article class="panel mode classic">
+                    <p class="tag">Classic</p>
+                    <h3>Your throws only</h3>
+                    <p>Clear the island on the path you make. There is no earlier attempt running next to you. Progress for Classic stays separate from Echo Tide.</p>
+                </article>
+                <article class="panel mode echo">
+                    <p class="tag cyan">Echo Tide</p>
+                    <h3>Last attempt, same clock</h3>
+                    <p>Your previous run repeats its throws at the original times and positions. Watch the countdown, use the opening that echo creates, and remember its debris can still hit you. The island list calls it a retry alongside your previous throws.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="islands" class="panel">
+            <div class="section-head">
+                <h2>Thirteen flags, two lists.</h2>
+                <p>The title screen reads Classic, island 1 of 13, with Islands and How to play under the Play button. A sound switch sits on that screen. Inside the list, Classic and Echo Tide are separate tabs.</p>
+            </div>
+            <div class="split">
+                <div class="menu-card" aria-hidden="true">
+                    <p class="logo">FuseTide<small>Island Rush</small></p>
+                    <span class="play-face">Play</span>
+                    <p class="sub">Classic / Island 1 of 13</p>
+                    <div class="menu-row"><span>Islands</span><span>How to play</span></div>
+                </div>
+                <div>
+                    <p>A fresh list starts on island 1, with the other twelve still closed. Echo Tide’s list carries the line from the game: “Retry to play alongside your previous throws.”</p>
+                    <ol class="grid13" aria-label="A fresh island list. Island 1 is ready and the rest are still closed.">
+                        <li class="open">1</li>
+                        <li>2</li>
+                        <li>3</li>
+                        <li>4</li>
+                        <li>5</li>
+                        <li>6</li>
+                        <li>7</li>
+                        <li>8</li>
+                        <li>9</li>
+                        <li>10</li>
+                        <li>11</li>
+                        <li>12</li>
+                        <li>13</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls" id="controls">
+            <article class="panel">
+                <p class="kicker">Hands</p>
+                <h3>Two thumbs, landscape</h3>
+                <p>Move and aim are independent. The left control is labeled Move. The right one reads Far or Aim while you set the throw. Rewind sits above the aim side, and pause is in the corner.</p>
+            </article>
+            <article class="panel">
+                <div class="stick" aria-hidden="true">MOVE</div>
+                <h3>Left</h3>
+                <p>Walk the beach and charge the trail you can rewind.</p>
+            </article>
+            <article class="panel">
+                <div class="stick far" aria-hidden="true">FAR</div>
+                <h3>Right</h3>
+                <p>Aim the short or long throw that breaks a barrier.</p>
+            </article>
+        </section>
+
+        <section id="facts" class="panel">
+            <div class="section-head">
+                <h2>On the device, in English.</h2>
+                <p>Version 1.0 is a free action game. Game Center is not enabled. The App Store privacy label says the developer does not collect data from the app.</p>
+            </div>
+            <dl class="facts">
+                <div><dt>Price</dt><dd>Free</dd></div>
+                <div><dt>Category</dt><dd>Action</dd></div>
+                <div><dt>Age</dt><dd>13+</dd></div>
+                <div><dt>Language</dt><dd>English</dd></div>
+                <div><dt>Version</dt><dd>1.0</dd></div>
+                <div><dt>Size</dt><dd>42 MB</dd></div>
+                <div><dt>Requires</dt><dd>iOS 15.0 or later</dd></div>
+                <div><dt>Devices</dt><dd>iPhone, iPad, iPod touch</dd></div>
+                <div><dt>Game Center</dt><dd>Not enabled</dd></div>
+                <div><dt>Play</dt><dd>No account, no connection</dd></div>
+            </dl>
+            <p class="fine">Apple rates this listing 13+, and the rating notes frequent cartoon or fantasy violence and guns or other weapons. iPad uses iPadOS 15 or later. The store also groups the game with Puzzle. Questions about the game go through the App Store product page. The <a href="privacy.html">privacy page</a> covers on-device progress, Echo Tide’s last attempt, and what version 1.0 does not send anywhere.</p>
+        </section>
+
+        <section class="close">
+            <div>
+                <h2>Leave a trail. Take it back.</h2>
+                <p>Thirteen islands, a flag on each, and a rewind when the debris gets close. Classic and Echo Tide remember their own progress on your device.</p>
+            </div>
+            <a class="btn" href="https://apps.apple.com/us/app/fusetide-island-rush/id6847193355?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </section>
+    </main>
+
+    <footer>
+        <span>FuseTide – Island Rush</span>
+        <span>© LOOWZ STUDIO</span>
+        <a href="privacy.html">Privacy</a>
+    </footer>
+</body>
+</html>
